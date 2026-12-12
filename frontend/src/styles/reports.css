@@ -1,0 +1,66 @@
+.reports-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.report-date { width: min(100%, 14rem); }
+.report-date input { width: 100%; }
+.reports-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.report-card {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.report-card-daily { grid-column: 1 / -1; }
+.report-card h2 { font-size: 1.25rem; letter-spacing: -.025em; }
+.report-period { margin-top: .35rem; font-size: .9rem; }
+.report-loading { display: flex; gap: .65rem; align-items: center; margin-top: .85rem; }
+.report-error, .report-empty { margin-top: .9rem; padding: .75rem; border-radius: .55rem; }
+.report-error { background: #fff0ef; color: #9b2727; }
+.report-error .button { margin-top: .6rem; }
+.report-empty { background: #f1f6f3; color: var(--muted); }
+.report-metrics, .report-slots { display: grid; gap: .65rem; margin: .95rem 0 0; }
+.report-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.report-card-daily .report-metrics, .report-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.report-metrics > div, .report-slots > div { padding: .7rem .8rem; border-radius: .65rem; }
+.report-metrics > div { background: var(--mint); }
+.report-slots > div { border: 1px solid var(--line); }
+.report-metrics dt, .report-slots dt { color: var(--muted); font-size: .85rem; }
+.report-metrics dd, .report-slots dd {
+  color: var(--teal-dark);
+  margin: .25rem 0 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.report-metrics dd { font-size: 1.2rem; }
+.report-card small { white-space: nowrap; font-size: .76rem; font-weight: 600; }
+.report-unavailable { color: var(--muted); font-size: .9rem; font-weight: 500; }
+.report-details { margin-top: 1.1rem; }
+.report-details h3 { margin: 0; font-size: 1rem; }
+.monthly-trend { margin-top: 1rem; }
+.trend-plot { margin-top: 1rem; }
+.trend-unit { margin-bottom: .4rem; font-size: .85rem; }
+.trend-canvas { height: clamp(14rem, 35vw, 19rem); min-width: 0; }
+.trend-tooltip {
+  display: grid;
+  gap: .25rem;
+  padding: .65rem .85rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  box-shadow: 0 4px 16px #142c2718;
+  font-size: .85rem;
+}
+.trend-tooltip strong { color: var(--teal-dark); }
+.trend-tooltip time, .trend-tooltip span { color: var(--muted); }
+
+@media (max-width: 720px) {
+  .reports-grid { grid-template-columns: minmax(0, 1fr); }
+  .report-card-daily .report-metrics, .report-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
