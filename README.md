@@ -270,12 +270,60 @@ Use `docker compose stop postgres` to stop the service and `docker compose up --
 - Sign-out clears browser memory. A previously issued token remains valid until its expiration because the API has no token revocation or refresh flow.
 - Keep database passwords and JWT secrets in backend configuration. `VITE_*` values are visible to the browser. Environment examples contain placeholders or local defaults.
 
-## Screenshots
+## Application demonstration
 
-These Chrome captures use the seeded Demo Patient account and synthetic readings.
+These screenshots were captured in Chrome using the local application and synthetic demo data.
 
-- [Dashboard](docs/screenshots/dashboard.png) shows the reading form, daily progress, and history.
-- [Reports](docs/screenshots/reports.png) shows all three summaries and the monthly chart.
+### Login and registration
+
+| Sign in | Create an account |
+| --- | --- |
+| ![Sweety sign-in page with empty email and password fields](docs/screenshots/01-login.png) | ![Sweety registration page with empty name, email, and password fields](docs/screenshots/02-register.png) |
+
+### Patient dashboard
+
+The dashboard shows the selected day's progress alongside the reading form and paginated history.
+
+![Demo Patient dashboard with the reading form, four recorded slots, and reading history](docs/screenshots/03-dashboard.png)
+
+### Glucose reading management
+
+| Add a reading | Edit an existing reading |
+| --- | --- |
+| ![Confirmation after saving a synthetic glucose reading](docs/screenshots/04-add-reading.png) | ![Edit form populated with the selected reading's date, slot, and value](docs/screenshots/06-edit-reading.png) |
+
+Values below 40 or above 600 mg/dL receive an inline validation message.
+
+![Reading form showing a validation error for an out-of-range glucose value](docs/screenshots/05-validation.png)
+
+### Reports and monthly trend
+
+The daily report shows the summary metrics and each recorded slot.
+
+![Daily report showing highest, lowest, average, count, and readings by slot](docs/screenshots/07-daily-report.png)
+
+| Month-to-date | Previous calendar month |
+| --- | --- |
+| ![Month-to-date summary with its date range and glucose metrics](docs/screenshots/08-month-to-date.png) | ![Previous-month summary with the full calendar-month date range and glucose metrics](docs/screenshots/09-monthly-report.png) |
+
+![Monthly glucose trend chart with separate points for recorded readings and gaps on unrecorded days](docs/screenshots/10-chart.png)
+
+### Automated test results
+
+![Jest and Vitest output showing 64 backend tests and 18 frontend tests passing](docs/screenshots/11-test-results.png)
+
+### Screen recording script (2 minutes 35 seconds)
+
+Before recording, start both apps, seed the local demo database, and pick a past date with an unused slot. Pause recording while entering login credentials. Use synthetic readings throughout.
+
+| Time | Show | Say |
+| --- | --- | --- |
+| 0:00–0:25 | Open Login, follow **Create an account**, then return and sign in. | “Sweety is a blood glucose tracker. Users can create an account and sign in to access their own readings.” |
+| 0:25–0:50 | Show the dashboard, select the prepared date, and point to daily progress and history. | “The dashboard shows which slots have been recorded for this date. The history below lists saved readings.” |
+| 0:50–1:20 | Select the unused slot, try **39 mg/dL**, then enter **112 mg/dL** and save. | “Sweety accepts whole numbers from 40 to 600. The invalid value shows an inline error. Saving the valid value refreshes progress and history.” |
+| 1:20–1:45 | Edit the new synthetic entry to **118 mg/dL**, save it, then confirm its deletion. | “I can update an existing reading or remove it after confirming.” |
+| 1:45–2:20 | Open Reports, select a seeded date, show the three report periods, and hover over a chart point. | “The daily report shows values by slot. Month-to-date ends on the selected date, and the monthly report covers the previous calendar month. The chart shows individual readings for the selected month.” |
+| 2:20–2:35 | Show the automated test results, then sign out. | “The backend and frontend test suites passed. Signing out returns me to the login page.” |
 
 ## Notes and assumptions
 
